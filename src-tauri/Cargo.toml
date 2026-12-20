@@ -1,0 +1,22 @@
+[package]
+name = "tahcmils-desktop"
+version = "1.0.0"
+description = "TahcMils desktop — full site with direct SlimChat API"
+authors = ["TahcMils"]
+edition = "2021"
+
+[lib]
+name = "tahcmils_desktop"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-http = { version = "2", features = ["multipart"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rand = "0.8"
+base64 = "0.22"

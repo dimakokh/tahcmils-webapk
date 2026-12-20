@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"TahcMils desktop capabilities","local":true,"windows":["main"],"permissions":["core:default",{"identifier":"http:default","allow":[{"url":"https://slimchat.me/*"},{"url":"wss://slimchat.me/*"},{"url":"https://api.mail.tm/*"}]}]}}

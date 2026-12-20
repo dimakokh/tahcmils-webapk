@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>TahcMils</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%2280%22 font-size=%2280%22>👻</text></svg>">
+<script>
+  // GitHub Pages раздаёт проект с /tahcmils/, локально — из корня.
+  (function () {
+    var base = location.pathname.indexOf('/tahcmils') === 0 ? '/tahcmils/' : '/';
+    var el = document.createElement('base');
+    el.setAttribute('href', base);
+    document.head.appendChild(el);
+    var r = sessionStorage.getItem('tm_redirect');
+    if (r) {
+      sessionStorage.removeItem('tm_redirect');
+      if (r.charAt(0) === '/' && r.charAt(1) !== '/') history.replaceState(null, '', r);
+    }
+  })();
+</script>
+<script src="tauri-init.js"></script>
+<link rel="stylesheet" href="css/style.css?v=87">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script type="module" src="js/app.js?v=87"></script>
+</body>
+</html>

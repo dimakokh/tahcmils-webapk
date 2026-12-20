@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TahcMils</title>
+<script>
+  // Фолбэк GitHub Pages для History API: вернуть адрес и открыть index.html
+  (function () {
+    var base = location.pathname.indexOf('/tahcmils') === 0 ? '/tahcmils/' : '/';
+    try { sessionStorage.setItem('tm_redirect', location.pathname + location.search + location.hash); } catch (e) {}
+    location.replace(base);
+  })();
+</script>
+</head>
+<body>
+<p><a href="/">Перейти на главную</a></p>
+</body>
+</html>
