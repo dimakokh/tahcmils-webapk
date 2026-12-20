@@ -1,11 +1,12 @@
-import { api, auth, logout } from '../api.js?v=87';
-import { settings, saveSettings } from '../settings.js?v=87';
-import { h, fmtTime, toast, clearCacheAndReload } from '../utils.js?v=87';
-import { avatar, modal, betaBadge } from '../ui.js?v=87';
-import { icon } from '../icons.js?v=87';
-import { sessions, startAddAccount } from '../accounts.js?v=87';
-import { openAccounts } from '../accountpanel.js?v=87';
-import { go } from '../router2.js?v=87';
+import { api, auth, logout } from '../api.js?v=100';
+import { settings, saveSettings } from '../settings.js?v=100';
+import { h, fmtTime, toast, clearCacheAndReload } from '../utils.js?v=100';
+import { avatar, modal, betaBadge } from '../ui.js?v=100';
+import { icon } from '../icons.js?v=100';
+import { sessions, startAddAccount } from '../accounts.js?v=100';
+import { openAccounts } from '../accountpanel.js?v=100';
+import { go } from '../router2.js?v=100';
+import { CONFIG } from '../config.js?v=100';
 
 const WHO = [['everybody', 'Все'], ['contacts', 'Контакты'], ['nobody', 'Никто']];
 const PRIV = [['lastSeen', 'Время визита'], ['photo', 'Фото профиля'], ['bio', 'О себе'], ['messages', 'Кто может писать'], ['groupInvites', 'Приглашения в группы'], ['phone', 'Телефон']];
@@ -105,6 +106,12 @@ export function mount(root) {
     row('Акцент', 'Готовые цвета или выберите свой цвет', h('div', { class: 'accent-control' }, swatches,
       h('label', { class: 'accent-picker', title: 'Выбрать свой цвет акцента' }, accent, h('span', {}, 'Свой цвет')))));
 
+  const serverCard = section('server', 'Сервер', 'Прямые подключения без прокси и зеркал. Адрес зафиксирован в клиенте — поля изменения недоступны.',
+    h('div', { class: 'set-actions' },
+      h('span', { class: 'server-chip' }, icon('link', 16), 'SlimChat API · ' + CONFIG.API),
+      h('span', { class: 'server-chip' }, icon('refresh', 16), 'WebSocket · ' + CONFIG.WS),
+      h('span', { class: 'server-chip' }, icon('shield', 16), 'MilsAnon · https://api.mail.tm')));
+
   root.append(h('div', { class: 'page' }, h('div', { class: 'page-in' }, head,
     h('div', { class: 'set-grid' },
       ghostCard,
@@ -117,6 +124,7 @@ export function mount(root) {
         row('Сохранять медиа', 'Копировать фото, видео и кружки в локальный архив. До 20 МБ на файл и 150 МБ в сумме', spySaveMedia),
         row('Снимок перед удалением', 'Экстра-режим: дополнительно сохранять всю текущую ленту перед удалением сообщения или очисткой чата', spyAutoSnapshot)),
       designCard,
+      serverCard,
       section('shield', 'Приватность аккаунта', 'Кто видит ваши данные.', privBox),
       section('users', 'Заблокированные', null, blocked),
       section('users', 'Аккаунты', 'Несколько сессий можно держать в одном браузере и переключаться между ними. Повторный вход в тот же аккаунт создаёт отдельную сессию.',

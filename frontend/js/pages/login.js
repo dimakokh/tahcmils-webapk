@@ -1,10 +1,10 @@
-import { api, auth } from '../api.js?v=87';
-import { CONFIG } from '../config.js?v=87';
-import { h, put, bus, copyText } from '../utils.js?v=87';
-import { icon } from '../icons.js?v=87';
-import { betaBadge } from '../ui.js?v=87';
-import { endAddAccount, isAddMode } from '../accounts.js?v=87';
-import { go, url } from '../router2.js?v=87';
+import { api, auth } from '../api.js?v=100';
+import { CONFIG } from '../config.js?v=100';
+import { h, put, bus, copyText } from '../utils.js?v=100';
+import { icon } from '../icons.js?v=100';
+import { betaBadge } from '../ui.js?v=100';
+import { endAddAccount, isAddMode } from '../accounts.js?v=100';
+import { go, url } from '../router2.js?v=100';
 
 export function mount(root) {
   let username = '', loginToken = null;
@@ -62,15 +62,19 @@ export function mount(root) {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
     return [inp, btn];
   }
-  // Десктоп всегда работает с прямым SlimChat — поле прокси убрано.
+  // Десктоп всегда работает с прямым SlimChat — поля прокси убраны.
+  // Показываем только SVG-бейджи с зафиксированными адресами.
   const serverBox = () => {
     applyServerSettings = () => {};
-    return null;
+    return h('div', { class: 'login-server' },
+      h('span', { class: 'server-chip' }, icon('link', 14), CONFIG.API),
+      h('span', { class: 'server-chip' }, icon('shield', 14), 'MilsAnon · api.mail.tm'));
   };
   const backToLogin = () => h('button', { class: 'btn', onclick: () => { err.textContent = ''; stepName(); } }, icon('back', 18), 'Назад ко входу');
   function render(...kids) {
     put(box,
       h('div', { class: 'logo inline' }, icon('ghost', 28), 'TahcMils'),
+      serverBox(),
       adding && !done ? h('p', { class: 'muted small', style: 'margin:0' }, 'Новая сессия появится в списке аккаунтов') : null,
       ...kids, err,
       adding && !done ? h('button', { class: 'btn', onclick: cancel }, icon('back', 18), 'Назад к аккаунту') : null);

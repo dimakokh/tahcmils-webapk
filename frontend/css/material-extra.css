@@ -1,0 +1,265 @@
+/* TahcMils Material Extra — визуальная полировка WebAPK/десктопа.
+   Подключается после style.css, поэтому мягко переопределяет базовые стили,
+   не меняя логику приложения. */
+
+:root {
+  --mx-radius: 26px;
+  --mx-radius-sm: 16px;
+  --mx-shadow: 0 10px 32px rgba(15, 18, 30, .12);
+  --mx-glow: color-mix(in srgb, var(--accent) 28%, transparent);
+  --mx-blur: 18px;
+}
+
+html { background: var(--bg); }
+
+body {
+  background:
+    radial-gradient(900px 480px at 12% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, color-mix(in srgb, #8b5cf6 12%, transparent), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+#app { position: relative; z-index: 1; }
+.shell { position: relative; }
+.view { padding: 10px; }
+
+/* --- Нижняя навигация: четыре сектора + компактные инструменты --- */
+@media (max-width: 760px) {
+  .view { padding: 0; }
+
+  .rail {
+    position: relative;
+    z-index: 20;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(var(--mx-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--mx-blur)) saturate(160%);
+    border-top: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    box-shadow: 0 -8px 30px #00000012;
+  }
+
+  .rail::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    width: 46px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    box-shadow: 0 0 14px var(--mx-glow);
+  }
+
+  .rail [data-nav] {
+    position: relative;
+    transition: transform .22s cubic-bezier(.2, .8, .2, 1), background .22s, color .22s, box-shadow .22s;
+  }
+
+  .rail [data-nav].on {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 24%, transparent),
+      color-mix(in srgb, var(--accent) 8%, transparent));
+    color: var(--accent);
+    box-shadow: 0 6px 18px var(--mx-glow);
+    transform: translateY(-3px);
+  }
+
+  .rail [data-nav].on .ico { animation: mx-icon-pop .42s cubic-bezier(.2, 1.4, .4, 1); }
+  .rail [data-nav] .ico { transition: transform .18s, filter .18s; }
+  .rail [data-nav]:active .ico { transform: scale(.82); }
+  .rail .ghost, .rail .spy-trash { opacity: .78; }
+  .rail .ghost.on .ico { animation: mx-ghost-float 2.4s ease-in-out infinite; }
+  .rail .acc-btn { box-shadow: 0 4px 14px #00000018; }
+  .rail .coin { color: var(--accent); }
+
+  .nav-badge {
+    position: absolute;
+    top: 1px;
+    right: 5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 2px 8px #e5484d66;
+    animation: mx-badge-pulse 2.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+.nav-badge.hidden { display: none !important; }
+
+/* --- Синхронизация: анимированный SVG-индикатор в заголовке --- */
+.dlist-head b { display: inline-flex; align-items: center; gap: 7px; }
+.dlist-head b .ico { width: 16px; height: 16px; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+.dlist-head b:not(.sync-chip) .ico { display: none; }
+html.syncing .dlist-head b .ico { opacity: 1; transform: scale(1); animation: mx-spin 1s linear infinite; }
+html.syncing .dlist-head b { color: var(--accent); }
+
+/* --- Мягкие карточки, поля и пузыри --- */
+.card, .set-section, .gift-item, .modal, .composer, .search, .item, .dev {
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.card, .set-section, .gift-item, .modal { box-shadow: var(--mx-shadow); }
+
+.composer {
+  border-radius: var(--mx-radius);
+  padding: 8px;
+  background: var(--surface);
+  box-shadow: var(--mx-shadow);
+}
+
+.composer textarea,
+.composer input {
+  border-radius: var(--mx-radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 11px 14px;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.composer textarea:focus,
+.composer input:focus,
+.search:focus,
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--mx-glow);
+  outline: none;
+}
+
+.search {
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.bubble {
+  box-shadow: 0 4px 14px #0000000e;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.item {
+  border-color: transparent;
+  transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
+}
+
+.item:hover, .item.active {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: 0 6px 18px #0000000d;
+}
+
+/* --- Когда писать нельзя: поля скрыты, остаётся красивая заглушка --- */
+.nowrite {
+  max-width: 380px;
+  margin: 12px auto;
+  padding: 14px 18px;
+  border-radius: var(--mx-radius);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  color: var(--muted);
+  box-shadow: var(--mx-shadow);
+}
+
+.nowrite .ico {
+  color: var(--accent);
+  animation: mx-lock-pulse 2.4s ease-in-out infinite;
+}
+
+/* --- Настройки: иконки-секции, строк и переключателей --- */
+.set-section { overflow: hidden; }
+.set-section::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: .35;
+}
+
+.set-section > h3 .ico {
+  width: 20px;
+  height: 20px;
+  padding: 6px;
+  border-radius: 12px;
+  box-sizing: content-box;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.set-row { border-radius: 12px; padding: 12px; transition: background .18s; }
+.set-row:hover { background: color-mix(in srgb, var(--surface2) 70%, transparent); }
+.seg button.on { background: var(--accent); color: #fff; box-shadow: 0 4px 12px var(--mx-glow); }
+.swatch.on { transform: scale(1.16); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+
+.server-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface2);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.server-chip .ico { color: var(--accent); }
+
+.login-server {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.login-server .server-chip { font-size: 12px; padding: 6px 10px; }
+
+/* --- Фокус и скроллбары --- */
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 38%, transparent); border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* --- Анимации --- */
+@keyframes mx-icon-pop {
+  0% { transform: scale(.6) rotate(-12deg); }
+  60% { transform: scale(1.18) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes mx-spin { to { transform: rotate(360deg); } }
+@keyframes mx-ghost-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes mx-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes mx-lock-pulse {
+  0%, 100% { opacity: .7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

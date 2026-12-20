@@ -1,26 +1,27 @@
-import { route, go, resolve, url } from './router2.js?v=87';
-import { icon, iconButton } from './icons.js?v=87';
-import { auth, api } from './api.js?v=87';
-import { bus, h, getAnonEditCookie } from './utils.js?v=87';
-import { state } from './state.js?v=87';
-import { settings, saveSettings, applyTheme } from './settings.js?v=87';
-import { isAddMode, sessions } from './accounts.js?v=87';
-import { openAccounts } from './accountpanel.js?v=87';
-import { avatar } from './ui.js?v=87';
-import { isMilsAnon } from './anon.js?v=87';
-import { applyAnonLock } from './anon-lock.js?v=87';
-import * as live from './live.js?v=87';
-import * as login from './pages/login.js?v=87';
-import * as anon from './pages/anon.js?v=87';
-import * as dialogs from './pages/dialogs.js?v=87';
-import * as profile from './pages/profile.js?v=87';
-import * as me from './pages/me.js?v=87';
-import * as search from './pages/search.js?v=87';
-import * as settingsPage from './pages/settings.js?v=87';
+import { route, go, resolve, url } from './router2.js?v=100';
+import { icon, iconButton } from './icons.js?v=100';
+import { auth, api } from './api.js?v=100';
+import { bus, h, getAnonEditCookie } from './utils.js?v=100';
+import { state } from './state.js?v=100';
+import { settings, saveSettings, applyTheme } from './settings.js?v=100';
+import { isAddMode, sessions } from './accounts.js?v=100';
+import { openAccounts } from './accountpanel.js?v=100';
+import { avatar } from './ui.js?v=100';
+import { isMilsAnon } from './anon.js?v=100';
+import { localUnread } from './localread.js?v=100';
+import { applyAnonLock } from './anon-lock.js?v=100';
+import * as live from './live.js?v=100';
+import * as login from './pages/login.js?v=100';
+import * as anon from './pages/anon.js?v=100';
+import * as dialogs from './pages/dialogs.js?v=100';
+import * as profile from './pages/profile.js?v=100';
+import * as me from './pages/me.js?v=100';
+import * as search from './pages/search.js?v=100';
+import * as settingsPage from './pages/settings.js?v=100';
 
 applyTheme();
 const root = document.getElementById('app');
-let cur = null, shell = null, view = null, coinEl = null, ghostBtn = null, spyBtn = null, accBtn = null, coinTimer = null;
+let cur = null, shell = null, view = null, coinEl = null, ghostBtn = null, spyBtn = null, accBtn = null, navBadge = null, coinTimer = null;
 
 const NAV = [['/web/dialogs', 'chat', 'Диалоги'], ['/web/search', 'search', 'Поиск'], ['/web/me', 'user', 'Профиль'], ['/web/settings', 'settings', 'Настройки']];
 
@@ -51,6 +52,23 @@ function markActive() {
   spyBtn?.classList.toggle('on', settings.spy);
 }
 
+// SVG-значок непрочитанных на нижнем секторе «Диалоги».
+function updateNavBadge() {
+  if (!navBadge) return;
+  const me = auth.data?.user;
+  let unread = 0;
+  if (me) {
+    for (const c of state.chats) {
+      if (c.archived) continue;
+      unread += localUnread(c.id, state.msgs.get(c.id), me.id, c.unread, c.lastReadSeq) || 0;
+    }
+  }
+  navBadge.textContent = unread > 99 ? '99+' : String(unread);
+  navBadge.classList.toggle('hidden', unread <= 0);
+  const link = navBadge.parentElement;
+  if (link) link.setAttribute('aria-label', unread > 0 ? `Диалоги, непрочитанных: ${unread}` : 'Диалоги');
+}
+
 function ensureShell() {
   if (shell) return;
   coinEl = h('a', { href: url('/web/me'), 'data-link': true, class: 'coin', title: 'Баланс' }, icon('coin', 22), h('small', {}, state.coins));
@@ -75,10 +93,15 @@ function ensureShell() {
     h('nav', { class: 'rail' }, ...NAV.map(([href, ic, t]) => {
       const a = h('a', { href: url(href), 'data-link': true, 'data-nav': true, class: 'ibtn' + (href === '/web/dialogs' ? ' nav-dialogs' : ''), title: t, 'aria-label': t });
       a.append(icon(ic, 24), h('span', { class: 'nav-label' }, t));
+      if (href === '/web/dialogs') {
+        navBadge = h('span', { class: 'nav-badge hidden' }, '0');
+        a.append(navBadge);
+      }
       return a;
     }), h('span', { class: 'grow' }), ghostBtn, spyBtn, accBtn, coinEl),
     view);
   root.replaceChildren(shell);
+  updateNavBadge();
   loadCoins(); clearInterval(coinTimer); coinTimer = setInterval(loadCoins, 60000);
 }
 
@@ -111,6 +134,7 @@ route('/web/me', c => show('me', me, c));
 route('/web/settings', c => show('settings', settingsPage, c));
 
 bus.on('coins', loadCoins);
+bus.on('chats', updateNavBadge);
 bus.on('settings', markActive);
 bus.on('settings', syncAnonAssets);
 // Другая вкладка переключила аккаунт — перезагружаемся, чтобы не смешать данные.

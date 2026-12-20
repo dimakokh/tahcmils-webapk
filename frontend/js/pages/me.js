@@ -1,13 +1,13 @@
-import { api, auth, mediaUrl } from '../api.js?v=87';
-import { h, toast, copyText, put, getAnonEditCookie, setAnonEditCookie } from '../utils.js?v=87';
-import { avatar, askText, confirmBox } from '../ui.js?v=87';
-import { state } from '../state.js?v=87';
-import { bus } from '../utils.js?v=87';
-import { go } from '../router2.js?v=87';
-import { icon } from '../icons.js?v=87';
-import { isMilsAnon, ANON_WARNING } from '../anon.js?v=87';
-import { settings } from '../settings.js?v=87';
-import { applyAnonLock } from '../anon-lock.js?v=87';
+import { api, auth, mediaUrl } from '../api.js?v=100';
+import { h, toast, copyText, put, getAnonEditCookie, setAnonEditCookie } from '../utils.js?v=100';
+import { avatar, askText, confirmBox } from '../ui.js?v=100';
+import { state } from '../state.js?v=100';
+import { bus } from '../utils.js?v=100';
+import { go } from '../router2.js?v=100';
+import { icon } from '../icons.js?v=100';
+import { isMilsAnon, ANON_WARNING } from '../anon.js?v=100';
+import { settings } from '../settings.js?v=100';
+import { applyAnonLock } from '../anon-lock.js?v=100';
 
 export function mount(root) {
   const inner = h('div', { class: 'page-in' });

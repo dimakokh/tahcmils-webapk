@@ -1,8 +1,8 @@
 // Несколько сохранённых сессий в одном браузере. Активная сессия лежит
 // в tm_auth, список остальных — в tm_accounts. Переключение перезагружает
 // страницу, чтобы ни один модуль не остался с данными прошлого аккаунта.
-import { CONFIG } from './config.js?v=87';
-import { go } from './router2.js?v=87';
+import { CONFIG } from './config.js?v=100';
+import { go } from './router2.js?v=100';
 
 export const AUTH_KEY = 'tm_auth';
 const LIST_KEY = 'tm_accounts';

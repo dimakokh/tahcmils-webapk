@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js?v=87';
+import { CONFIG } from './config.js?v=100';
 
 export const ANON_NAME = 'MilsAnon';
 export const ANON_WARNING = 'Этот аккаунт анонимный. Смена ника или данных профиля уменьшит узнаваемость MilsAnon и может запутать людей. Главное: почта временная — если потеряете доступ к ней, восстановить вход будет нельзя.';

@@ -1,16 +1,16 @@
-import { api, auth } from '../api.js?v=87';
-import { h, fmtTime, fmtDay, uid, bus, toast, copyText } from '../utils.js?v=87';
-import { state, getMsgs, upsert, removeMsg, chatTitle, isSaved } from '../state.js?v=87';
-import { loadChats, syncChat, loadCachedChat, forgetChatCache, markRead, sendTyping, isGhost, nextPollIn, refreshNow } from '../live.js?v=87';
-import { settings, saveSettings } from '../settings.js?v=87';
-import { markLocal, localUnread, isLocalRead } from '../localread.js?v=87';
-import { go, url } from '../router2.js?v=87';
-import { icon, iconButton } from '../icons.js?v=87';
-import { avatar, contextMenu, confirmBox, modal, ibtn } from '../ui.js?v=87';
-import { renderMessage } from '../components/message.js?v=87';
-import { giftModal, pollModal, scheduleModal, scheduledModal, searchModal, pinsModal, groupInfo, newGroupModal, joinByLink } from '../components/modals.js?v=87';
-import { listArchived, deleteArchived, clearArchived, clearSpyCache, archiveClearedChat, spyMediaUrl, archiveDeleted, rememberMessage } from '../spy.js?v=87';
-import { formatText } from '../format.js?v=87';
+import { api, auth } from '../api.js?v=100';
+import { h, fmtTime, fmtDay, uid, bus, toast, copyText } from '../utils.js?v=100';
+import { state, getMsgs, upsert, removeMsg, chatTitle, isSaved } from '../state.js?v=100';
+import { loadChats, syncChat, loadCachedChat, forgetChatCache, markRead, sendTyping, isGhost, nextPollIn, refreshNow } from '../live.js?v=100';
+import { settings, saveSettings } from '../settings.js?v=100';
+import { markLocal, localUnread, isLocalRead } from '../localread.js?v=100';
+import { go, url } from '../router2.js?v=100';
+import { icon, iconButton } from '../icons.js?v=100';
+import { avatar, contextMenu, confirmBox, modal, ibtn } from '../ui.js?v=100';
+import { renderMessage } from '../components/message.js?v=100';
+import { giftModal, pollModal, scheduleModal, scheduledModal, searchModal, pinsModal, groupInfo, newGroupModal, joinByLink } from '../components/modals.js?v=100';
+import { listArchived, deleteArchived, clearArchived, clearSpyCache, archiveClearedChat, spyMediaUrl, archiveDeleted, rememberMessage } from '../spy.js?v=100';
+import { formatText } from '../format.js?v=100';
 
 const TTLS = [[0, 'выкл'], [60, '1 мин'], [3600, '1 ч'], [86400, '1 день'], [604800, '1 нед']];
 const clockTime = iso => new Date(iso).toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
@@ -42,12 +42,15 @@ export function mount(root, ctx) {
     { icon: 'link', label: 'Вступить по ссылке или коду', onclick: () => joinByLink(id => go('/web/dialogs/' + id)) }]));
   const search = h('input', { class: 'search', placeholder: 'Поиск', oninput: e => { filter = e.target.value.toLowerCase(); renderList(); } });
   const items = h('div', { class: 'items' });
-  const dlistTitle = h('b', { class: 'grow' }, 'Синхронизация…');
+  const syncLabel = document.createTextNode('Диалоги');
+  const dlistTitle = h('b', { class: 'grow' }, icon('refresh', 16), syncLabel);
   const dlist = h('aside', { class: 'dlist' }, h('div', { class: 'dlist-head' }, dlistTitle, archBtn, newBtn), ghostInfo, search, items);
   let syncing = 0;
   const renderSyncing = () => {
-    document.documentElement.classList.toggle('syncing', syncing > 0);
-    dlistTitle.textContent = syncing > 0 ? 'Синхронизация…' : 'Диалоги';
+    const on = syncing > 0;
+    document.documentElement.classList.toggle('syncing', on);
+    dlistTitle.classList.toggle('sync-chip', on);
+    syncLabel.textContent = on ? 'Синхронизация…' : 'Диалоги';
   };
 
   // ---------- правая колонка ----------
